@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="id">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+        <title>APEX//RACING — Time Trial</title>
+        <link href="css/base.css" rel="stylesheet"/>
+        <link href="css/theme.css" rel="stylesheet"/>
+        <link href="css/review.css" rel="stylesheet"/>
+        <link href="css/feedback.css" rel="stylesheet"/>
+        <link href="css/release.css" rel="stylesheet"/>
+        <link href="css/fullscreen.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <div data-screen="menu" id="shell">
+            <section aria-label="Menu utama" class="screen menu-screen" id="welcome">
+                <div class="menu-inner">
+                    <div class="eyebrow">KIMINAWOWO / TIME TRIAL</div>
+                    <h1 class="hero-title">APEX<span>//</span><br/>RACING</h1>
+                    <p class="tagline">PRECISION. SPEED. FOCUS.</p>
+                    <div class="menu-list">
+                        <button class="p" id="trialMenu">TIME TRIAL <span>↗</span></button>
+                        <button id="leaderMenu">LEADERBOARD <span>↗</span></button>
+                        <button id="settingsMenu">SETTINGS <span>↗</span></button>
+                        <button id="howToPlay">CONTROLS <span>↗</span></button>
+                        <button id="creditsMenu">CREDITS <span>↗</span></button>
+                    </div>
+                </div>
+                <div class="menu-car">
+                    <img alt="Mobil balap biru" src="assets/cars/porsche.png"/>
+                </div>
+                <div class="menu-bottom">
+                    V1.0.0 · REV 3
+                    <button id="fullscreen">⛶ FULLSCREEN</button>
+                </div>
+            </section>
+            <section class="screen modal-screen" hidden="" id="trialSetup">
+                <div class="game-dialog">
+                    <div class="eyebrow">TIME TRIAL</div>
+                    <h2>Choose your race</h2>
+                    <label>
+                        Nama panggilan
+                        <input id="trialName" maxlength="24" placeholder="Racer"/>
+                    </label>
+                    <div class="field-row">
+                        <label>
+                            Lintasan
+                            <select id="trialTrack">
+                                <option value="velocity_oval">Velocity Oval</option>
+                                <option value="apex_grand">Apex Grand Circuit</option>
+                                <option value="titan_ridge">Titan Ridge Circuit</option>
+                            </select>
+                        </label>
+                        <label>
+                            Panduan
+                            <select id="trialMode">
+                                <option value="OFF">OFF</option>
+                                <option value="V">Visual</option>
+                            </select>
+                        </label>
+                    </div>
+                    <canvas aria-label="Pratinjau lintasan" height="275" id="trialPreview" width="440"></canvas>
+                    <p class="muted" id="trialPB"></p>
+                    <p>Lewati CP 1-3 lalu garis finish. Rekor valid otomatis disimpan. Audio panduan hanya tersedia di Experiment.</p>
+                    <button class="p" id="trialStart">START RACE</button>
+                    <button class="back-menu">Kembali</button>
+                </div>
+            </section>
+            <section class="screen modal-screen" hidden="" id="leaderScreen">
+                <div class="game-dialog wide">
+                    <div class="eyebrow">ONLINE / LOCAL RECORDS</div>
+                    <h2>Leaderboard</h2>
+                    <div class="field-row">
+                        <label>
+                            Lintasan
+                            <select id="lbTrack">
+                                <option value="velocity_oval">Velocity Oval</option>
+                                <option value="apex_grand">Apex Grand Circuit</option>
+                                <option value="titan_ridge">Titan Ridge Circuit</option>
+                            </select>
+                        </label>
+                        <label>
+                            Mode
+                            <select id="lbMode">
+                                <option value="OFF">OFF</option>
+                                <option value="V">Visual</option>
+                            </select>
+                        </label>
+                    </div>
+                    <p id="lbStatus" role="status"></p>
+                    <div class="sc">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Racer</th>
+                                    <th>Waktu</th>
+                                    <th>Keluar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lbRows"></tbody>
+                        </table>
+                    </div>
+                    <div class="field-row">
+                        <button disabled="" id="lbPrev">← Sebelumnya</button>
+                        <button disabled="" id="lbNext">Berikutnya →</button>
+                        <button id="lbRefresh">Refresh</button>
+                        <button class="back-menu">Kembali</button>
+                    </div>
+                </div>
+            </section>
+            <section class="screen modal-screen" hidden="" id="settingsScreen">
+                <div class="game-dialog">
+                    <div class="eyebrow">SETTINGS</div>
+                    <h2>Audio &amp; display</h2>
+                    <div id="volumeControls"></div>
+                    <button id="settingsFull">Toggle fullscreen</button>
+                    <button id="resetVolumes">Reset pengaturan</button>
+                    <button class="back-menu">Kembali</button>
+                </div>
+            </section>
+            <section class="screen modal-screen" hidden="" id="controlsScreen">
+                <div class="game-dialog">
+                    <div class="eyebrow">DRIVER BRIEFING</div>
+                    <h2>Controls</h2>
+                    <div class="brief-grid">
+                        <p><b>W / ↑</b><span>Gas</span></p>
+                        <p><b>S / ↓ / Space</b><span>Rem</span></p>
+                        <p><b>A / ←</b><span>Kiri</span></p>
+                        <p><b>D / →</b><span>Kanan</span></p>
+                    </div>
+                    <p>Shift kanan juga rem. P / Esc: pause (Time Trial). Racing line hijau = gas, merah = rem. Lewati CP 1–3, kemudian garis finish.</p>
+                    <button class="back-menu">Kembali</button>
+                </div>
+            </section>
+            <section class="screen modal-screen" hidden="" id="creditsScreen">
+                <div class="game-dialog">
+                    <div class="eyebrow">DEVELOPMENT TEAM</div>
+                    <h2>KIMINAWOWO</h2>
+                    <p>Sistem Media Interaktif · APEX//RACING</p>
+                    <p>Sprite: TituroFox. Audio: domasx2, audible-edge / Tom Haigh, qubodup, kheetor, dan Vehicles &amp; Engines SFX. Rincian lisensi: CREDITS.md.</p>
+                    <button class="back-menu">Kembali</button>
+                </div>
+            </section>
+            <div aria-live="polite" hidden="" id="countdownOverlay"></div>
+            <section class="screen modal-screen" hidden="" id="pauseScreen">
+                <div class="game-dialog">
+                    <div class="eyebrow">TIME TRIAL</div>
+                    <h2>Paused</h2>
+                    <button class="p" id="resumeTrial">Resume</button>
+                    <button id="restartTrial">Restart</button>
+                    <button id="quitTrial">Main menu</button>
+                </div>
+            </section>
+            <section class="screen modal-screen" hidden="" id="raceResult">
+                <div class="game-dialog">
+                    <div class="eyebrow">RACE COMPLETE</div>
+                    <h2 id="resultTime">0.00</h2>
+                    <p id="resultInfo"></p>
+                    <p id="resultRecord"></p>
+                    <p id="resultSync" role="status"></p>
+                    <button class="p" id="retryRace">Race again</button>
+                    <button id="resultLeaderboard">Leaderboard</button>
+                    <button class="back-menu">Main menu</button>
+                </div>
+            </section>
+            <button aria-label="Menu game" hidden="" id="gameMenu">☰ MENU</button>
+            <main id="gameApp">
+                <header class="game-header">
+                    <div class="brand-mark">
+                        <span class="brand-symbol">A</span>
+                        <div>
+                            <h1>APEX<span>//</span>RACING</h1>
+                            <small>THE RACING LINE EXPERIMENT</small>
+                        </div>
+                    </div>
+                    <div class="header-meta"><span class="live-dot"></span> SMI LAB <b>•</b> V1.0.0 • RELEASE</div>
+                </header>
+                <p class="intro-copy">3 latihan <span>·</span> 9 tes <span>·</span> Kuesioner akhir</p>
+                <section class="setup-panel" id="raceSetup">
+                    <div class="row setup-fields">
+                        <label>
+                            ID pemain
+                            <input id="pid" maxlength="24" placeholder="P01"/>
+                        </label>
+                        <label hidden="">
+                            Lintasan
+                            <select id="track">
+                                <option value="velocity_oval">Velocity Oval</option>
+                                <option value="apex_grand">Apex Grand Circuit</option>
+                                <option value="titan_ridge">Titan Ridge Circuit</option>
+                            </select>
+                        </label>
+                        <label hidden="">
+                            Media panduan
+                            <select id="mode">
+                                <option value="OFF">OFF — tanpa panduan</option>
+                                <option value="V">V — garis lintasan</option>
+                                <option value="VA">VA — garis lintasan + audio</option>
+                            </select>
+                        </label>
+                        <label>
+                            Warna mobil
+                            <select id="col">
+                                <option value="#69bbff">Biru</option>
+                                <option value="#d5a4ff">Ungu</option>
+                                <option value="#f7f8fc">Putih</option>
+                                <option value="#ff8ecb">Merah muda</option>
+                                <option value="#77ecff">Sian</option>
+                            </select>
+                        </label>
+                        <label hidden="">
+                            Latihan
+                            <input id="prac" type="checkbox"/>
+                        </label>
+                    </div>
+                    <div aria-live="polite" class="experiment-progress">
+                        <div class="exp-heading">
+                            <div>
+                                <strong id="expStage">Persiapan</strong>
+                                <p id="expDetail">Velocity Oval · OFF</p>
+                            </div>
+                            <strong id="expCount">0/9 tes</strong>
+                        </div>
+                        <progress id="expBar" max="9" value="0"></progress>
+                        <div class="session-actions">
+                            <button class="p" id="start">MULAI LATIHAN ↗</button>
+                            <button disabled="" id="reset">ULANGI PUTARAN</button>
+                        </div>
+                        <details class="secondary-details" id="planDetails">
+                            <summary>Urutan sesi</summary>
+                            <p id="ord"></p>
+                            <div class="exp-plan" id="expPlan"></div>
+                        </details>
+                        <button hidden="" id="newParticipant">Peserta baru / akhiri eksperimen</button>
+                    </div>
+                </section>
+                <p hidden="" id="storageWarning" role="alert"></p>
+                <section aria-live="polite" class="setup-panel" hidden="" id="expDone">
+                    <div class="section-kicker">EXPERIMENT COMPLETE</div>
+                    <h2 class="section-title">Seluruh sesi selesai!</h2>
+                    <p id="doneText"></p>
+                    <div class="session-actions">
+                        <button class="p" id="doneExport">UNDUH CSV</button>
+                        <button id="doneNew">PESERTA BARU</button>
+                    </div>
+                </section>
+                <section class="telemetry-panel">
+                    <div class="row st">
+                        <div><small>Waktu (s)</small><strong id="time">0.00</strong></div>
+                        <div><small>Kecepatan</small><strong id="speed">0</strong></div>
+                        <div><small>Checkpoint</small><strong id="check">0/3</strong></div>
+                        <div><small>Keluar lintasan</small><strong id="off">0</strong></div>
+                    </div>
+                </section>
+                <section class="track-panel">
+                    <canvas aria-label="Arena balap 2D" height="900" id="game" width="1440"></canvas>
+                    <p id="status" role="status">Masukkan ID pemain, lalu mulai latihan.</p>
+                    <div class="control-strip"><span><kbd>W</kbd> / <kbd>↑</kbd> Gas</span><span><kbd>S</kbd> / <kbd>↓</kbd> / <kbd>Space</kbd> Rem</span><span><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> Belok</span><span id="lineLegend"><i class="line-dot green"></i> Gas <i class="line-dot red"></i> Rem</span><span id="audioLegend">♪ Panduan suara</span><span aria-live="polite" id="checkpointHint"></span></div>
+                </section>
+                <section aria-labelledby="reviewTitle" hidden="" id="tlx">
+                    <div class="section-kicker">USER REVIEW</div>
+                    <div class="review-heading">
+                        <h2 class="section-title" id="reviewTitle">Evaluasi bermain</h2>
+                        <span id="reviewCount"></span>
+                    </div>
+                    <div class="review-session">
+                        <canvas aria-label="Miniatur lintasan" height="275" id="reviewTrack" role="img" width="440"></canvas>
+                        <div class="review-session-info">
+                            <span class="section-kicker">LINTASAN</span>
+                            <h3 id="reviewTrackName"></h3>
+                            <p class="review-mode" id="reviewMode"></p>
+                            <div class="review-cues" id="reviewCues"></div>
+                        </div>
+                    </div>
+                    <p class="review-scale">STS = Sangat tidak setuju · TS = Tidak setuju · N = Netral · S = Setuju · SS = Sangat setuju</p>
+                    <div id="tl"></div>
+                    <div class="review-actions">
+                        <div>
+                            <p aria-live="polite" id="reviewProgress">0/4 terjawab</p>
+                            <p id="reviewError" role="alert"></p>
+                        </div>
+                        <button class="p" id="tsave">Simpan &amp; lanjut</button>
+                    </div>
+                    <details class="secondary-details">
+                        <summary>Tentang kuesioner</summary>
+                        <p>Evaluasi pengalaman pengguna dengan lima tingkat persetujuan. Pertanyaan bantuan visual dan audio hanya ditampilkan pada mode yang menggunakan bantuan tersebut.</p>
+                    </details>
+                </section>
+                <section aria-labelledby="feedbackTitle" class="setup-panel" hidden="" id="finalFeedback">
+                    <div class="section-kicker">FINAL FEEDBACK · 9/9 EVALUASI</div>
+                    <h2 class="section-title" id="feedbackTitle">Kritik dan saran</h2>
+                    <p>Bagaimana pengalaman Anda? Apa yang perlu kami perbaiki?</p>
+                    <label for="feedbackText" style="margin:12px 0 6px">Masukan Anda (opsional)</label>
+                    <textarea id="feedbackText" maxlength="1000" placeholder="Tuliskan kendala, kritik, atau saran Anda..."></textarea>
+                    <div class="feedback-meta"><span>Terima kasih atas masukan Anda.</span><span id="feedbackCount">0/1000</span></div>
+                    <p id="feedbackError" role="alert"></p>
+                    <div class="session-actions">
+                        <button class="p" id="feedbackSave">SELESAIKAN EKSPERIMEN ↗</button>
+                    </div>
+                </section>
+                <details class="history-panel" id="historyPanel">
+                    <summary>Riwayat &amp; data penelitian</summary>
+                    <div class="row">
+                        <button id="export">Ekspor CSV</button>
+                        <button id="clear">Hapus riwayat</button>
+                    </div>
+                    <div class="sc">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Lintasan</th>
+                                    <th>Mode</th>
+                                    <th>Waktu (s)</th>
+                                    <th>Keluar</th>
+                                    <th>Di luar (s)</th>
+                                    <th>Pengalaman (1–5)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="res"></tbody>
+                        </table>
+                    </div>
+                </details>
+                <details class="protocol-panel" id="protocolPanel">
+                    <summary>Protokol penelitian</summary>
+                    <p class="protocol-note"><b>Protokol:</b> tiga latihan OFF (Velocity Oval, Apex Grand Circuit, Titan Ridge Circuit), lalu sembilan tes: setiap sirkuit dalam urutan OFF, V, VA. Evaluasi setelah seluruh tes, lalu kritik dan saran. Data Revision 4 dipisahkan dari versi sebelumnya. Latihan tidak dicatat dalam CSV.</p>
+                </details>
+                <section class="credits-panel" hidden="">
+                    <div>
+                        <div class="section-kicker">05 / PROJECT CREDITS</div>
+                        <h2>Built for the next apex.</h2>
+                        <p>Eksperimen Sistem Media Interaktif</p>
+                    </div>
+                    <div class="credits-right"><span>DEVELOPMENT TEAM</span><strong>KELOMPOK KIMINAWOWO</strong><small>Grafik lintasan dibuat secara prosedural; aset audio dan sprite disimpan terpisah.</small></div>
+                </section>
+                <footer class="site-footer"><span>APEX//RACING © SMI PROJECT</span><span>DESIGNED &amp; DEVELOPED BY KELOMPOK KIMINAWOWO</span></footer>
+            </main>
+        </div>
+        <script defer="" src="js/config.js"></script>
+        <script defer="" src="js/track.js"></script>
+        <script defer="" src="js/experiment.js"></script>
+        <script defer="" src="js/physics.js"></script>
+        <script defer="" src="js/audio.js"></script>
+        <script defer="" src="js/renderer.js"></script>
+        <script defer="" src="js/game.js"></script>
+        <script defer="" src="js/results.js"></script>
+        <script defer="" src="js/review.js"></script>
+        <script defer="" src="js/leaderboard.js"></script>
+        <script defer="" src="js/fullscreen.js"></script>
+        <script defer="" src="js/main.js"></script>
+    </body>
+</html>

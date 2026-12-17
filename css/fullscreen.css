@@ -1,0 +1,489 @@
+/* All interfaces are game overlays, within a fixed viewport. */
+html,body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #08100f;
+    color: #f3f7f5;
+    color-scheme: dark;
+}
+* {
+    box-sizing: border-box;
+}
+#shell {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #08100f;
+    isolation: isolate;
+}
+#gameApp {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+.track-panel {
+    position: absolute;
+    inset: 0;
+    margin: 0!important;
+    padding: 0!important;
+    background: #101e1b;
+    display: grid;
+    place-items: center;
+    z-index: 0;
+}
+.track-panel canvas {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.game-header,.intro-copy,.site-footer,.protocol-panel,.credits-panel,.history-panel,.track-panel #status {
+    display: none!important;
+}
+.telemetry-panel {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 100px;
+    z-index: 3;
+    margin: 0!important;
+    max-width: 530px;
+    pointer-events: none;
+}
+.st {
+    gap: 5px!important;
+}
+.st>div {
+    background: #091411e8!important;
+    border: 1px solid #627f704d!important;
+    border-radius: 6px!important;
+    padding: 7px 10px!important;
+}
+.st strong {
+    font-size: clamp(17px,2.3vw,29px)!important;
+    font-variant-numeric: tabular-nums;
+}
+.st small {
+    font-size: 10px!important;
+}
+.control-strip {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    right: 12px;
+    justify-content: center;
+    background: #08110cd9;
+    padding: 8px 12px!important;
+    border: 1px solid #60756544;
+    border-radius: 7px;
+    z-index: 2;
+    pointer-events: none;
+}
+.control-strip #checkpointHint {
+    color: #d9ff83;
+    font-weight: 800;
+}
+.screen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow: auto;
+    display: flex;
+}
+.screen[hidden],#gameMenu[hidden],#countdownOverlay[hidden] {
+    display: none!important;
+}
+.menu-screen {
+    background: linear-gradient(90deg,#080f14fa 0%,#080f14e8 38%,#09161987 72%,#091619b8 100%);
+    align-items: center;
+    padding: clamp(22px,6vw,88px);
+    min-height: 0;
+}
+.menu-inner {
+    width: min(530px,100%);
+    position: relative;
+    z-index: 2;
+}
+.menu-inner h1 {
+    font-size: clamp(52px,9vw,120px);
+    line-height: .78;
+    letter-spacing: -.07em;
+    margin: 18px 0 12px;
+    color: #fff;
+    font-style: italic;
+    font-weight: 950;
+}
+.menu-inner h1 span {
+    color: #c7ff3d;
+}
+.tagline {
+    color: #c7ff3d;
+    letter-spacing: .2em;
+    font-size: 11px;
+    margin: 20px 0;
+}
+.menu-list {
+    display: grid;
+    gap: 7px;
+    max-width: 350px;
+}
+.menu-list button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    letter-spacing: .08em;
+    border-radius: 4px;
+    font-weight: 850;
+    min-height: 43px;
+    background: #111e29de;
+    padding: 10px 18px;
+}
+.menu-list button.p,.game-dialog button.p {
+    background: #c7ff3d;
+    color: #11170c;
+    border-color: #c7ff3d;
+}
+.menu-car {
+    position: absolute;
+    left: 55%;
+    top: 45%;
+    width: 38%;
+    transform: rotate(-28deg);
+    filter: drop-shadow(0 20px 22px #000b);
+    pointer-events: none;
+}
+.menu-car img {
+    width: 100%;
+    height: auto;
+    opacity: .93;
+}
+.menu-bottom {
+    position: absolute;
+    bottom: 17px;
+    left: clamp(22px,6vw,88px);
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #aab8c2;
+    letter-spacing: .12em;
+    font-size: 10px;
+}
+.modal-screen {
+    align-items: safe center;
+    justify-content: center;
+    background: #071016c9;
+    padding: 16px;
+    backdrop-filter: blur(5px);
+}
+.game-dialog {
+    width: min(460px,100%);
+    max-height: 100%;
+    overflow: auto;
+    background: linear-gradient(135deg,#15232c,#0a151b);
+    border: 1px solid #55706b;
+    border-top: 3px solid #c7ff3d;
+    border-radius: 10px;
+    padding: clamp(16px,3vw,30px);
+    display: grid;
+    gap: 12px;
+    box-shadow: 0 20px 60px #0008;
+}
+.game-dialog.wide {
+    width: min(760px,100%);
+}
+.game-dialog h2 {
+    font-size: clamp(24px,4vw,36px);
+    margin: 0;
+    letter-spacing: -.04em;
+}
+.game-dialog p {
+    font-size: 13px;
+    margin: 0;
+}
+.game-dialog label {
+    font-size: 12px;
+    color: #c2d1ce;
+}
+.game-dialog input,.game-dialog select {
+    width: 100%;
+    min-height: 40px;
+}
+.game-dialog button {
+    min-height: 40px;
+}
+.field-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.field-row>* {
+    flex: 1;
+    min-width: 110px;
+}
+.game-dialog canvas {
+    max-height: 22vh;
+    object-fit: contain;
+    background: #203d30;
+}
+.game-dialog #resultTime {
+    font-size: clamp(46px,10vw,80px);
+    font-variant-numeric: tabular-nums;
+    color: #c7ff3d;
+}
+.volume-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+}
+.volume-row input {
+    grid-column: 1/-1;
+    accent-color: #c7ff3d;
+    min-height: 20px!important;
+}
+.muted {
+    color: #aab8c2;
+}
+.sc {
+    overflow: auto;
+    max-height: 42vh;
+}
+#gameMenu {
+    position: absolute;
+    z-index: 8;
+    top: 12px;
+    right: 12px;
+    font-weight: 800;
+    background: #091411df;
+    border-radius: 6px;
+}
+#countdownOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    font-size: clamp(80px,18vw,200px);
+    font-weight: 950;
+    font-style: italic;
+    color: #c7ff3d;
+    text-shadow: 0 4px 25px #000,0 0 30px #000;
+}
+#raceSetup,#expDone,#tlx,#finalFeedback {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    margin: 0!important;
+    width: min(580px,calc(100% - 30px));
+    max-height: calc(100% - 96px);
+    overflow: auto;
+    background: #0b1821f5;
+    border: 1px solid #536c71;
+    border-top: 3px solid #c7ff3d;
+    box-shadow: 0 10px 50px #000a;
+}
+#tlx {
+    width: min(1040px,calc(100% - 30px));
+    padding: 16px!important;
+}
+#finalFeedback,#expDone {
+    padding: 24px!important;
+}
+#storageWarning {
+    position: absolute;
+    top: 70px;
+    right: 12px;
+    max-width: 400px;
+    z-index: 8;
+    background: #302324;
+}
+#shell:not([data-screen=experiment]) :is(#raceSetup,#expDone,#tlx,#finalFeedback,#storageWarning) {
+    display: none!important;
+}
+#shell:is([data-screen=menu],[data-screen=trialSetup],[data-screen=leaderScreen],[data-screen=settingsScreen],[data-screen=controlsScreen],[data-screen=creditsScreen]) :is(.telemetry-panel,.control-strip) {
+    display: none!important;
+}
+#shell[data-screen=experiment] #gameApp[data-phase=racing] #raceSetup {
+    display: none!important;
+}
+#shell[data-screen=experiment] #gameApp:is([data-phase=review],[data-phase=done]) .track-panel {
+    display: grid!important;
+    filter: brightness(.45);
+}
+#shell[data-screen=experiment] #gameApp:is([data-phase=review],[data-phase=done]) .control-strip {
+    display: none;
+}
+#shell[data-screen=experiment] #gameApp[data-phase=review] #raceSetup {
+    display: none;
+}
+#shell[data-screen=experiment] #gameApp[data-phase=done] #expDone {
+    display: block;
+}
+#shell[data-screen=trial] #gameApp .track-panel {
+    display: grid!important;
+    filter: none!important;
+}
+#shell[data-screen=trial] #gameApp .telemetry-panel {
+    display: block!important;
+}
+#shell[data-screen=trial] #gameApp .control-strip {
+    display: flex!important;
+}
+#shell[data-screen=experiment] #gameApp[data-phase=setup] #raceSetup .setup-fields {
+    display: flex;
+}
+#shell[data-screen=experiment] #gameApp[data-phase=ready] #raceSetup {
+    display: block;
+}
+.exp-plan {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.setup-panel .session-actions #start {
+    max-width: none;
+}
+#shell[data-screen=experiment] #gameApp[data-phase=racing] #gameMenu {
+    display: block;
+}
+@media(max-width:680px) {
+    .menu-car {
+        opacity: .25;
+        width: 70%;
+        left: 36%;
+    }
+    .menu-inner h1 {
+        font-size: 62px;
+    }
+    .menu-list button {
+        min-height: 36px;
+    }
+    .menu-bottom {
+        font-size: 8px;
+    }
+    .telemetry-panel {
+        right: 78px;
+        top: 7px;
+        left: 7px;
+    }
+    .st>div {
+        padding: 5px 4px!important;
+    }
+    .st small {
+        font-size: 8px!important;
+    }
+    .control-strip {
+        font-size: 9px;
+        gap: 5px!important;
+    }
+    .modal-screen {
+        padding: 10px;
+    }
+    .menu-screen {
+        padding: 18px;
+    }
+    .game-dialog {
+        gap: 8px;
+    }
+    .menu-inner {
+        padding-bottom: 32px;
+    }
+    #tlx {
+        max-height: calc(100% - 76px);
+    }
+}
+#shell:not([data-screen=experiment]) #gameApp .track-panel {
+    display: grid!important;
+    filter: none!important;
+}
+#shell[data-screen=trial] #gameApp[data-phase=racing] .control-strip {
+    display: flex!important;
+}
+#shell[data-screen=experiment] #gameApp[data-phase=review] #raceSetup,#shell[data-screen=experiment] #gameApp[data-phase=done] #raceSetup {
+    display: none!important;
+}
+#shell[data-screen=experiment] #expDone[hidden] {
+    display: none!important;
+}
+/* Fixed arena bounds: canvas is not an intrinsic grid item. The HUD has its own safe bands. */
+#gameApp .track-panel {
+    display: block!important;
+    position: absolute;
+    inset: 0;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+}
+#gameApp .track-panel #game {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    background: transparent;
+}
+#shell:is([data-screen=trial],[data-screen=pauseScreen]) #gameApp .track-panel #game,#shell[data-screen=experiment] #gameApp[data-phase=racing] .track-panel #game {
+    top: 100px;
+    bottom: 58px;
+    height: calc(100% - 158px);
+}
+#shell .telemetry-panel .st {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+}
+#shell .telemetry-panel .st>div {
+    min-width: 0;
+}
+#shell .control-strip {
+    margin: 0;
+    min-height: 34px;
+}
+@media(max-height:620px) {
+    #shell:is([data-screen=trial],[data-screen=pauseScreen]) #gameApp .track-panel #game,#shell[data-screen=experiment] #gameApp[data-phase=racing] .track-panel #game {
+        top: 70px;
+        bottom: 46px;
+        height: calc(100% - 116px);
+    }
+    #shell .st strong {
+        font-size: 18px!important;
+    }
+    .control-strip {
+        font-size: 10px;
+    }
+}
+@media(max-width:600px) {
+    #shell .telemetry-panel .st {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    #shell:is([data-screen=trial],[data-screen=pauseScreen]) #gameApp .track-panel #game,#shell[data-screen=experiment] #gameApp[data-phase=racing] .track-panel #game {
+        top: 115px;
+        bottom: 80px;
+        height: calc(100% - 195px);
+    }
+}

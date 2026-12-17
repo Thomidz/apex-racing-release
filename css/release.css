@@ -1,0 +1,30 @@
+#checkpointHint {
+    margin-left: auto;
+    color: var(--ac);
+    font-weight: 750;
+}
+#game {
+    border-color: #3d5756;
+}
+#gameApp[data-phase=racing] .st>div {
+    border-top: 2px solid #466461;
+}
+.st>div:nth-child(3) {
+    border-top-color: var(--ac)!important;
+}
+.brand-symbol {
+    box-shadow: 0 0 20px #c7ff3d24;
+}
+.control-strip kbd {
+    min-width: 22px;
+    text-align: center;
+}
+.control-strip {
+    padding: 10px 2px;
+}
+.review-session {
+    border-color: #3b534d;
+}
+#col {
+    min-width: 116px;
+}
